@@ -1,0 +1,29 @@
+VIGIA EPI — PACOTE PARA NETLIFY
+
+O QUE ESTE PACOTE FAZ
+- Mantém o painel VIGIA EPI e a câmera única.
+- Detecta pessoas no navegador.
+- Envia uma imagem da câmera para a função segura da Netlify.
+- A função usa o Netlify AI Gateway com o modelo gpt-4o-mini para analisar visualmente os sete EPIs configurados.
+- Os alertas na tela e o som são gerados pelo painel quando a IA sinaliza ausência.
+
+COMO PUBLICAR
+1. Descompacte este ZIP.
+2. Envie os arquivos e a pasta netlify para a raiz do repositório GitHub conectado ao seu site Netlify. O arquivo index.html deve ficar na raiz.
+3. Aguarde o Netlify concluir o deploy.
+4. O site precisa ter um deploy de produção para ativar o AI Gateway.
+5. No painel Netlify, confirme que AI Features / AI Gateway está habilitado e que sua conta tem créditos disponíveis. Em planos baseados em créditos, o uso da IA consome créditos.
+6. Abra o site, permita a câmera e clique em Iniciar monitoramento. O endereço /api/analisar-epi já está configurado automaticamente.
+
+IMPORTANTE
+- Não coloque chaves secretas no index.html nem no GitHub. O AI Gateway injeta as credenciais na função quando está habilitado.
+- A integração foi preparada, mas precisa ser testada no seu próprio site Netlify após o deploy; este pacote não comprova que sua conta tenha AI Gateway/ créditos habilitados.
+- IA visual pode errar, especialmente em itens pequenos ou encobertos como luvas, botas e protetor auricular. Faça testes com imagens reais e peça confirmação do operador. Não use como único meio de fiscalização, punição ou proteção.
+- A imagem da câmera é enviada à Netlify AI Gateway para análise. Informe os trabalhadores, restrinja o acesso e valide os procedimentos de privacidade/LGPD antes de usar em ambiente de trabalho.
+- O modelo é de visão geral, não um detector industrial treinado especificamente para EPIs. Para operação crítica, o passo seguinte é treinar e validar um modelo dedicado para as sete classes.
+
+ESTRUTURA
+index.html
+netlify.toml
+netlify/functions/analisar-epi.mjs
+LEIA-ME.txt
